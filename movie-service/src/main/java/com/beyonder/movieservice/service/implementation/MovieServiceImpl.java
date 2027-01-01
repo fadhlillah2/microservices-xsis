@@ -29,22 +29,31 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     public MovieEntity create(MovieEntity movieEntity) {
+        movieEntity.setId(null);
         return movieRepository.save(movieEntity);
     }
 
     @Override
     public MovieEntity update(MovieEntity movieEntity, Integer id) {
-        MovieEntity movieEntity1 = movieRepository.findById(id).get();
-        movieEntity1.setTitle(movieEntity.getTitle());
-        movieEntity1.setDescription(movieEntity.getDescription());
-        movieEntity1.setRating(movieEntity.getRating());
-        movieEntity1.setImage(movieEntity.getImage());
+        MovieEntity movieEntity1 = getById(id).get();
+        if (movieEntity.getTitle() != null) {
+            movieEntity1.setTitle(movieEntity.getTitle());
+        }
+        if (movieEntity.getDescription() != null) {
+            movieEntity1.setDescription(movieEntity.getDescription());
+        }
+        if (movieEntity.getRating() != null) {
+            movieEntity1.setRating(movieEntity.getRating());
+        }
+        if (movieEntity.getImage() != null) {
+            movieEntity1.setImage(movieEntity.getImage());
+        }
         return movieRepository.save(movieEntity1);
     }
 
     @Override
     public void deleteById(Integer id) {
-        movieRepository.deleteById(id);
+        movieRepository.delete(getById(id).get());
     }
 
     @Override

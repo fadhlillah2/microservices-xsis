@@ -5,6 +5,7 @@ import com.beyonder.movieservice.service.MovieService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ui.Model;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -39,12 +40,12 @@ public class MovieController {
 
 
     @PostMapping
-    public MovieEntity create(@RequestBody MovieEntity movieEntity) {
+    public MovieEntity create(@Validated(MovieEntity.OnCreate.class) @RequestBody MovieEntity movieEntity) {
         return movieService.create(movieEntity);
     }
 
     @PatchMapping("/{id}")
-    public MovieEntity update(@RequestBody MovieEntity movieEntity, @PathVariable Integer id) {
+    public MovieEntity update(@Validated @RequestBody MovieEntity movieEntity, @PathVariable Integer id) {
         return movieService.update(movieEntity, id);
     }
 
